@@ -72,7 +72,7 @@ export default function Update() {
     const handleSubmit = async () => {
       try {
         const response = await axios.post(
-          `http://192.168.56.1:8001/api/students/${id}`,
+          `http://192.168.56.1:8001/api/students/edit/${id}`,
           { 
             first_name,
             last_name,

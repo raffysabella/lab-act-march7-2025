@@ -39,32 +39,33 @@ export default function Index() {
 
   return (
     <ScrollView>
-      <View>
+      <View className="p-6">
         {students.map((stud) => (
-          <TouchableOpacity onPress={()=>router.navigate(`/update/${stud.id}`)}>
-           <View key={stud.id}>
-              <View style={{display:'flex', flexDirection:'row' }}>
-                  <Image style={{height:20, width:20}}
+          <TouchableOpacity onPress={()=>router.navigate(`/update/${stud.id}`)} >
+           <View key={stud.id} className="bg-blue-300 rounded-xl mt-10">
+              <View className="">
+                  <Image className="h-80  rounded-xl"
+                
                 source={{
                   uri: `http://192.168.56.1:8001/storage/${stud.profile_image}`
                 }}
                 />
               </View>
-              <View>
-                <Text>{stud.first_name}</Text>
-                 <Text>{stud.last_name}</Text>
-                 <Text>{stud.course}</Text>
-                 <Text>{stud.year_level}</Text>
+              <View className="ml-2 mt-6">
+                <Text className="text-4xl ">{stud.first_name} {stud.last_name}</Text>
+                 <Text className="text-2xl">Course: {stud.course}</Text>
+                 <Text className="text-2xl">Year: {stud.year_level}</Text>
               </View>
-           </View>
-             <TouchableOpacity onPress={()=> handleDelete(Number(stud.id))}>
-                <Text>Delete</Text>
+              <TouchableOpacity onPress={()=> handleDelete(Number(stud.id))} className="mb-8 items-center justify-center">
+                <Text className="p-4 w-40 bg-red-600 rounded-full ml-[50%] color-white text-center">Delete</Text>
             </TouchableOpacity>
+           </View>
+             
           </TouchableOpacity>
         ))}
       </View>
-      <TouchableOpacity onPress={()=>router.navigate('/create')}>
-        <Text>Create</Text>
+      <TouchableOpacity onPress={()=>router.navigate('/create')} className="w-[100%] bg-green-400 h-20 items-center justify-center rounded-full">
+        <Text className="text-4xl color-white">Create</Text>
       </TouchableOpacity>
     </ScrollView>
   );
